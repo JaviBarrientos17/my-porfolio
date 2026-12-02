@@ -4,16 +4,18 @@ import { PROJECTS_DATA } from "../data/projects";
 import AstroIcon from "./icons/AstroIcon.astro";
 import TailwindIcon from "./icons/Tailwind.astro";
 import ReactIcon from "./icons/React.astro";
+import TypeScriptIcon from "./icons/TypeScript.astro";
 import CSSIcon from "./icons/CSS.astro";
 import ElectronIcon from "./icons/Electron.astro";
 import GitHub from "./icons/GitHub.astro";
-import GitHubPill from "./GitHubPill.astro";
+import ProjectLink from "./GitHubPill.astro";
 
 // Relaciona el nombre del icono guardado en projects.ts con su componente Astro.
 const ICON_MAP: Record<string, any> = {
   AstroIcon,
   TailwindIcon,
   ReactIcon,
+  TypeScriptIcon,
   CSSIcon,
   ElectronIcon,
 };
@@ -75,13 +77,13 @@ const filters = Array.from(projectFilters, ([value, label]) => ({
           .filter(Boolean),
       )}
     >
-      <div class="aspect-video w-full overflow-hidden rounded-2xl border border-white/5 bg-zinc-900 md:aspect-auto md:w-5/12">
-        <a href={link} target="_blank" rel="noopener noreferrer">
+      <div class="relative aspect-video w-full overflow-hidden rounded-2xl border border-white/5 bg-zinc-900 md:aspect-auto md:w-5/12">
+        <a href={link || github} target="_blank" rel="noopener noreferrer" class="absolute inset-2">
           <img
             src={image}
             alt={`Captura de pantalla del proyecto ${title}`}
             loading="lazy"
-            class="h-full w-full transform object-cover opacity-90 transition-transform duration-500 group-hover/project:scale-105 group-hover/project:opacity-100"
+            class="h-full w-full object-contain opacity-90 transition-opacity duration-500 group-hover/project:opacity-100 motion-safe:scale-95 motion-safe:transition-[transform,opacity] motion-safe:group-hover/project:scale-100"
           />
         </a>
       </div>
@@ -112,9 +114,13 @@ const filters = Array.from(projectFilters, ([value, label]) => ({
         </ul>
 
         <div class="mt-auto">
-          <GitHubPill href={github}>
-            <GitHub class="size-4 md:size-5" /> GitHub
-          </GitHubPill>
+          <ProjectLink href={github || link}>
+            {github ? (
+              <><GitHub class="size-4 md:size-5" /> GitHub</>
+            ) : (
+              "Ver proyecto"
+            )}
+          </ProjectLink>
         </div>
       </div>
     </article>
